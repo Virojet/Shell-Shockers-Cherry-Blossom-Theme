@@ -10,7 +10,7 @@
 
 [![Install Cherry Blossom Theme](https://img.shields.io/badge/Install_Cherry_Blossom-one_click-e57aa8?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Cherry-Blossom-Theme/main/Shell-Shockers-Cherry-Blossom.user.js)
 
-[![Version](https://img.shields.io/badge/version-2.1.1-a24d80?style=flat-square)](./Shell-Shockers-Cherry-Blossom.user.js)
+[![Version](https://img.shields.io/badge/version-2.1.2-a24d80?style=flat-square)](./Shell-Shockers-Cherry-Blossom.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-cherry-blossom%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -26,6 +26,11 @@
 
 > [!TIP]
 > **Theme not showing?** Chrome, Edge, Brave and Opera need one extra switch: open your browser's **Extensions** page → **Tampermonkey** → **Details** → turn on **Allow User Scripts**. Then reload the game. [Step by step for each browser](https://github.com/Virojet/Shell-Shockers-Better-Hud-Mod#allow-user-scripts)
+
+## What's new in 2.1.2
+
+- **Better HUD & Crosshair Mod compatibility:** scoped the pink crosshair CSS without wildcard selectors or `!important`, so custom crosshairs retain priority.
+- **All 77 Shell Shockers mirror domains** are now covered in `@match`.
 
 ## What it changes
 
