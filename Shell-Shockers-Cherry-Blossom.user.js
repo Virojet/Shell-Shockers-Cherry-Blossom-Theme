@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Cherry Blossom Theme
 // @namespace    shellshockers.cherryblossomtheme.clean
-// @version      2.1.2
+// @version      2.1.3
 // @author       Virojet
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIgMzIpIj48ZyBpZD0icCI+PHBhdGggZD0iTTAtNEMtOS04LTEzLTIwLTgtMjctNS0zMC0yLTI4IDAtMjQgMi0yOCA1LTMwIDgtMjcgMTMtMjAgOS04IDAtNFoiIGZpbGw9IiNmN2E4YzgiIHN0cm9rZT0iI2EyNGQ4MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAtOFYtMjAiIHN0cm9rZT0iI2U1N2FhOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIi8+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPjx1c2UgaHJlZj0iI3AiIHRyYW5zZm9ybT0icm90YXRlKDIxNikiLz48dXNlIGhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIi8+PGNpcmNsZSByPSI2IiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiNhMjRkODAiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48L3N2Zz4=
 // @license      MIT
@@ -108,10 +108,17 @@
         --ss-box-shadow-1:.16em .16em 0 rgba(162,77,128,.5); --ss-box-shadow-2:.15em .15em 0 rgba(162,77,128,.9);
         --ss-text-shadow-1:.1em .1em 0 rgba(162,77,128,.8);
         --ss-lightoverlay:linear-gradient(#a8508a, #c97fab, #e7a6c6);
+        /* Better HUD / Crosshair Mod / Stats Mod palette tokens */
+        --ssb-ink:#5a2c4f; --ssb-blue:#7d3363; --ssb-blue-hi:#a24d80; --ssb-blue-shadow:#4a2442;
+        --ssb-panel:#e7a6c6; --ssb-orange:#ff7fb8; --ssb-yolk:#e85d9a; --ssb-yolk-hi:#ff7fb8;
+        --ssb-yolk-shadow:#a24d80; --ssb-red:#d8275b; --ssb-red-hi:#ec4376; --ssb-red-shadow:#7e1334;
+        --ssb-red-shadow-hi:#9c1b43; --ssb-muted:#6c3259; --ssb-deep:#3d1a36; --ssb-line:#d987b0;
+        --ssb-card:#f7d3e3; --ssb-card-hi:#fbe3ee; --ssb-card-shadow:#c97fab; --ssb-card-shadow-hi:#d987b0;
+        --ssb-accent:#a24d80; --ssb-focus:#ff7fb8;
       }
       html, body { background-color:#251b2d !important; color:#fff0f7; }
-      body button, body .button, body .btn { background-color:#713b63 !important; border:0 !important; color:#fff !important; }
-      body button:hover, body .button:hover, body .btn:hover { background-color:#92547f !important; }
+      body :is(button, .button, .btn):not(:is(#mod-settings-section, #mod-crosshair-section, #mod-settings-footer, [id^="ssb-"], [id^="ssch-"], [id^="ssm-"]) *):not([id^="mod-"]):not([id^="ssb-"]):not([id^="ssch-"]):not([id^="ssm-"]):not([id^="ch2-"]):not([class*="ssb-"]):not([class*="ch2-"]):not([class*="ssch-"]):not([class*="ssm-"]):not([class*="mod-"]) { background-color:#713b63 !important; border:0 !important; color:#fff !important; }
+      body :is(button, .button, .btn):not(:is(#mod-settings-section, #mod-crosshair-section, #mod-settings-footer, [id^="ssb-"], [id^="ssch-"], [id^="ssm-"]) *):not([id^="mod-"]):not([id^="ssb-"]):not([id^="ssch-"]):not([id^="ssm-"]):not([id^="ch2-"]):not([class*="ssb-"]):not([class*="ch2-"]):not([class*="ssch-"]):not([class*="ssm-"]):not([class*="mod-"]):hover { background-color:#92547f !important; }
       body .ss_button { box-shadow:var(--ss-box-shadow-1), inset 0 -.2em .2em #4a2442, inset 0 .25em .35em #b8689a !important; }
       body .ss_keybind { background-color:#713b63 !important; color:#fff !important; border:0 !important; }
       body .ss_button_as_text { background:none !important; box-shadow:none !important; }
@@ -132,6 +139,10 @@
       #progress-container::after { content:"✿ Cherry Blossom ✿"; position:absolute; left:0; right:0; bottom:6%; text-align:center;
         font:28px "Sigmar One", sans-serif; color:#85406c; text-shadow:0 2px 0 #fff; letter-spacing:.06em; }
       @keyframes ss-sakura-fall { to { transform:translate3d(50px,110vh,0) rotate(480deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        #ss-sakura-petals { display:none !important; }
+        #ss-sakura-petals span { animation:none !important; }
+      }
     `;
     // Added at document-start so the loading screen is themed from its first frame.
     const add = () => document.documentElement.appendChild(css);
