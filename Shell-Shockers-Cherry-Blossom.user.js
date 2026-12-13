@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Cherry Blossom Theme
 // @namespace    shellshockers.cherryblossomtheme.clean
-// @version      2.1.4
+// @version      2.1.5
 // @author       Virojet
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIgMzIpIj48ZyBpZD0icCI+PHBhdGggZD0iTTAtNEMtOS04LTEzLTIwLTgtMjctNS0zMC0yLTI4IDAtMjQgMi0yOCA1LTMwIDgtMjcgMTMtMjAgOS04IDAtNFoiIGZpbGw9IiNmN2E4YzgiIHN0cm9rZT0iI2EyNGQ4MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAtOFYtMjAiIHN0cm9rZT0iI2U1N2FhOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIi8+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPjx1c2UgaHJlZj0iI3AiIHRyYW5zZm9ybT0icm90YXRlKDIxNikiLz48dXNlIGhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIi8+PGNpcmNsZSByPSI2IiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiNhMjRkODAiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48L3N2Zz4=
 // @license      MIT
@@ -97,7 +97,7 @@
   {
     const css = document.createElement("style");
     css.id = "ss-sakura-style";
-    css.dataset.version = "2.1.4";
+    css.dataset.version = "2.1.5";
     // The game colours its UI with --ss-blue*; repointing them recolours every panel, tab and field.
     // Team colours (--ss-team-blue-*) are left alone.
     css.textContent = `
@@ -118,8 +118,8 @@
         --ssb-accent:#a24d80; --ssb-focus:#ff7fb8;
       }
       html, body { background-color:#251b2d !important; color:#fff0f7; }
-      body :is(button, .button, .btn):not(:is(#mod-settings-section, #mod-crosshair-section, #mod-settings-footer, [id^="ssb-"], [id^="ssch-"], [id^="ssm-"]) *):not([id^="mod-"]):not([id^="ssb-"]):not([id^="ssch-"]):not([id^="ssm-"]):not([id^="ch2-"]):not([class*="ssb-"]):not([class*="ch2-"]):not([class*="ssch-"]):not([class*="ssm-"]):not([class*="mod-"]) { background-color:#713b63 !important; border:0 !important; color:#fff !important; }
-      body :is(button, .button, .btn):not(:is(#mod-settings-section, #mod-crosshair-section, #mod-settings-footer, [id^="ssb-"], [id^="ssch-"], [id^="ssm-"]) *):not([id^="mod-"]):not([id^="ssb-"]):not([id^="ssch-"]):not([id^="ssm-"]):not([id^="ch2-"]):not([class*="ssb-"]):not([class*="ch2-"]):not([class*="ssch-"]):not([class*="ssm-"]):not([class*="mod-"]):hover { background-color:#92547f !important; }
+      body :is(button, .button, .btn):not(:is(#mod-settings-section, #mod-crosshair-section, #mod-settings-footer, [id^="ssb-"], [id^="ssch-"], [id^="ssm-"]) *):not([id^="mod-"]):not([id^="ssb-"]):not([id^="ssch-"]):not([id^="ssm-"]):not([id^="ch2-"]):not([class*="ssb-"]):not([class*="ch2-"]):not([class*="ssch-"]):not([class*="ssm-"]):not([class*="mod-"]):not(.friend-actions *):not(.friends-tabs > .selected, .friend-muted, .friend-invite-block, .friend-invite-next, .friend-invite-prev) { background-color:#713b63 !important; border:0 !important; color:#fff !important; }
+      body :is(button, .button, .btn):not(:is(#mod-settings-section, #mod-crosshair-section, #mod-settings-footer, [id^="ssb-"], [id^="ssch-"], [id^="ssm-"]) *):not([id^="mod-"]):not([id^="ssb-"]):not([id^="ssch-"]):not([id^="ssm-"]):not([id^="ch2-"]):not([class*="ssb-"]):not([class*="ch2-"]):not([class*="ssch-"]):not([class*="ssm-"]):not([class*="mod-"]):not(.friend-actions *):not(.friends-tabs > .selected, .friend-muted, .friend-invite-block, .friend-invite-next, .friend-invite-prev):hover { background-color:#92547f !important; }
       body .ss_button { box-shadow:var(--ss-box-shadow-1), inset 0 -.2em .2em #4a2442, inset 0 .25em .35em #b8689a !important; }
       body .ss_keybind { background-color:#713b63 !important; color:#fff !important; border:0 !important; }
       body .ss_button_as_text { background:none !important; box-shadow:none !important; }
@@ -132,6 +132,21 @@
       body input, body select, body textarea { accent-color:#cf6e9f; border-color:#f4a9c8 !important; }
       .crosshair { color:#ff91c8; border-color:#ff91c8; }
       #reticleDot { background-color:#ff91c8; border-color:#ff91c8; }
+      /* Friends list (game 1.2): plum rows, pink head, readable on the pink popup; no yellow or teal left over. */
+      #friendsPopup .friends-table th { background:#5a2c4f; color:#ffd6e8; }
+      #friendsPopup .friend-row { background:#85406c; color:#fff; }
+      #friendsPopup .friend-row:nth-child(2n) { background:#9c4f80; }
+      #friendsPopup .friend-row:hover:not(.friend-row-empty) { color:#ffc5df; }
+      #friendsPopup .friend-dot { background:#d9a6c2; }
+      #friendsPopup .friend-dot.is-online { background:#4caf50; }
+      #friendsPopup .friend-remove { color:#ffd0dc; }
+      #friendsPopup .friend-enter.is-ask, #friendsPopup .friend-muted, .friend-invite-block { color:#ffd6e8; }
+      #friendsPopup .friends-tabs > .selected { background:#e85d9a !important; color:#fff !important; border:0 !important; }
+      #friendsPopup .friends-tab-star { color:#ff7fb8; }
+      #friendsPopup .friend-code-panel { background:rgba(90,44,79,.55); }
+      #friendsPopup .friend-code-panel h5, #friendsPopup .friend-display-name h5 { color:#fff0f7; }
+      .friend-invite-row, .friend-invite-toast { background:#85406c; border-color:#5a2c4f; color:#fff; }
+      .friend-invite-from, .friend-invite-chip-players, .friends-invite-banner { background:#e85d9a; }
       #ss-sakura-petals { position:fixed; inset:0; z-index:2001; overflow:hidden; pointer-events:none; }
       #ss-sakura-petals span { position:absolute; top:-35px; color:#ffd1e4; opacity:.8; animation:ss-sakura-fall linear infinite; }
       #progress-container { background:linear-gradient(#5a2c4f, #a24d80, #f4a9c8, #fbe3ee) !important; }
