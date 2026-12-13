@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Cherry Blossom Theme
 // @namespace    shellshockers.cherryblossomtheme.clean
-// @version      2.1.5
+// @version      2.1.6
 // @author       Virojet
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIgMzIpIj48ZyBpZD0icCI+PHBhdGggZD0iTTAtNEMtOS04LTEzLTIwLTgtMjctNS0zMC0yLTI4IDAtMjQgMi0yOCA1LTMwIDgtMjcgMTMtMjAgOS04IDAtNFoiIGZpbGw9IiNmN2E4YzgiIHN0cm9rZT0iI2EyNGQ4MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAtOFYtMjAiIHN0cm9rZT0iI2U1N2FhOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIi8+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPjx1c2UgaHJlZj0iI3AiIHRyYW5zZm9ybT0icm90YXRlKDIxNikiLz48dXNlIGhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIi8+PGNpcmNsZSByPSI2IiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiNhMjRkODAiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48L3N2Zz4=
 // @license      MIT
@@ -97,7 +97,7 @@
   {
     const css = document.createElement("style");
     css.id = "ss-sakura-style";
-    css.dataset.version = "2.1.5";
+    css.dataset.version = "2.1.6";
     // The game colours its UI with --ss-blue*; repointing them recolours every panel, tab and field.
     // Team colours (--ss-team-blue-*) are left alone.
     css.textContent = `
@@ -147,6 +147,18 @@
       #friendsPopup .friend-code-panel h5, #friendsPopup .friend-display-name h5 { color:#fff0f7; }
       .friend-invite-row, .friend-invite-toast { background:#85406c; border-color:#5a2c4f; color:#fff; }
       .friend-invite-from, .friend-invite-chip-players, .friends-invite-banner { background:#e85d9a; }
+      /* Blues the game hardcodes, so the variables above never reach them. */
+      .stat-wrapper .stat:nth-child(2n) > div, .box_blue4 { background-color:#85406c; }
+      #inGameUI, .chw-circular-timer-container-shadow { background-color:rgba(90,44,79,.5); }
+      .install-app-popup .install-app-steps li { background-color:rgba(90,44,79,.45); }
+      .ss_field, .firebaseui-input { box-shadow:.3em .3em .03em rgba(162,77,128,.3) inset; }
+      .option-box { box-shadow:.26em .26em 0 rgba(90,44,79,.5); }
+      .option-box li:hover { background:rgba(162,77,128,.5); }
+      #tutorialPopup { background-image:var(--ss-lightoverlay); }
+      .eggshop_pricebox.slashed { color:rgba(90,44,79,.6); }
+      #stamp-controls .button .arrow { fill:#ffc5df; }
+      /* Game mode and server pickers: the game's dark text is unreadable on the plum button. */
+      body .btn_game_mode :is(h3, p) { color:#fff0f7 !important; }
       #ss-sakura-petals { position:fixed; inset:0; z-index:2001; overflow:hidden; pointer-events:none; }
       #ss-sakura-petals span { position:absolute; top:-35px; color:#ffd1e4; opacity:.8; animation:ss-sakura-fall linear infinite; }
       #progress-container { background:linear-gradient(#5a2c4f, #a24d80, #f4a9c8, #fbe3ee) !important; }
